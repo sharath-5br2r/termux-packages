@@ -1,6 +1,6 @@
 --- a/vendor/core/libcutils/native_handle.cpp
 +++ b/vendor/core/libcutils/native_handle.cpp
-@@ -23,13 +23,13 @@
+@@ -23,7 +23,7 @@
  #include <unistd.h>
  
  // Needs to come after stdlib includes to capture the __BIONIC__ definition
@@ -8,6 +8,8 @@
 +#if 0
  #include <android/fdsan.h>
  #endif
+ 
+@@ -36,7 +36,7 @@
  
  namespace {
  

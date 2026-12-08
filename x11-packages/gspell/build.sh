@@ -2,10 +2,10 @@ TERMUX_PKG_HOMEPAGE=https://gitlab.gnome.org/GNOME/gspell
 TERMUX_PKG_DESCRIPTION="Spell-checking for GTK applications"
 TERMUX_PKG_LICENSE="LGPL-2.1"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION="1.14.4"
+TERMUX_PKG_VERSION="1.14.6"
 # https://download.gnome.org/sources/gspell/${TERMUX_PKG_VERSION%.*}/gspell-${TERMUX_PKG_VERSION}.tar.xz
 TERMUX_PKG_SRCURL=https://gitlab.gnome.org/GNOME/gspell/-/archive/${TERMUX_PKG_VERSION}/gspell-${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=4861a1fdf26da6ef72f2b0e29da8a594425656eba76f031a62541b6e1c92a3a9
+TERMUX_PKG_SHA256=41860d7e566dc5daff68912db45bd49a3b373e32a5588a148b712b42baa6a6cc
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="enchant, glib, gtk3, libicu, pango"
 TERMUX_PKG_BUILD_DEPENDS="g-ir-scanner, glib-cross, valac"

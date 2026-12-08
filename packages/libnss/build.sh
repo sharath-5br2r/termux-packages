@@ -3,9 +3,9 @@ TERMUX_PKG_DESCRIPTION="Network Security Services (NSS)"
 TERMUX_PKG_LICENSE="MPL-2.0"
 TERMUX_PKG_LICENSE_FILE="nss/COPYING"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION="3.127"
+TERMUX_PKG_VERSION="3.135"
 TERMUX_PKG_SRCURL=https://archive.mozilla.org/pub/security/nss/releases/NSS_${TERMUX_PKG_VERSION//./_}_RTM/src/nss-${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=5a899cad21ae2c9d3c5132de79726eda8df3b7fdf18eeb239fc544d43b87338b
+TERMUX_PKG_SHA256=47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="libnspr, libsqlite"
 TERMUX_PKG_BUILD_IN_SRC=true
@@ -66,7 +66,8 @@ termux_step_make_install() {
 		-e "s|%NSPR_VERSION%|${nsprver}|g" \
 		nss/pkg/pkg-config/nss.pc.in > $pkgconfig_dir/nss.pc
 	cd dist
-	install -Dm600 -t $TERMUX_PREFIX/include/nss public/nss/*
+	install -Dm600 -t $TERMUX_PREFIX/include/nss $(find public/nss -maxdepth 1 ! -type d)
+	install -Dm600 -t $TERMUX_PREFIX/include/nss/mozpkix public/nss/mozpkix/*
 	install -Dm600 -t $TERMUX_PREFIX/include/nss/private private/nss/*
 	install -Dm600 -t $TERMUX_PREFIX/include/dbm public/dbm/*
 	install -Dm600 -t $TERMUX_PREFIX/include/dbm/private private/dbm/*

@@ -9,14 +9,15 @@
          {
              use std::fs::File;
              use std::io::Read;
-@@ -62,8 +62,8 @@ impl Run for SiteLaunchCommand {
+@@ -62,9 +62,9 @@ impl Run for SiteLaunchCommand {
                  hash(&buf)
              }
  
 -            if storage.config.use_linked_runtime
--                && hasher(crate::components::runtime::FFOX) != hasher(&runtime.directory)
 +            if cfg!(platform_termux) || (storage.config.use_linked_runtime
-+                && hasher(crate::components::runtime::FFOX) != hasher(&runtime.directory))
+                 && hasher(crate::components::runtime::ffox_launcher())
+-                    != hasher(runtime.directory.join("firefox"))
++                    != hasher(runtime.directory.join("firefox")))
              {
                  runtime.link()?;
              }

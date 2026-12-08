@@ -2,11 +2,11 @@ TERMUX_PKG_HOMEPAGE=https://go.mau.fi/gomuks
 TERMUX_PKG_DESCRIPTION="A terminal Matrix client written in Go"
 TERMUX_PKG_LICENSE="AGPL-3.0-or-later"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION="26.08"
-TERMUX_PKG_SRCURL="https://github.com/gomuks/gomuks/archive/refs/tags/v0.${TERMUX_PKG_VERSION/.}.0.tar.gz"
-TERMUX_PKG_SHA256=fa9adfbf5da1dc5685a9adea3ed467844a719f477cda448bf747d2f88a733a89
+TERMUX_PKG_VERSION="26.11.1"
+TERMUX_PKG_SRCURL="https://github.com/gomuks/gomuks/archive/refs/tags/v0.${TERMUX_PKG_VERSION/.}.tar.gz"
+TERMUX_PKG_SHA256=16d0cb53f600874214c78a1de73be55a2c1fc4ad435e225cfdc0eca79472f009
 TERMUX_PKG_AUTO_UPDATE=true
-TERMUX_PKG_UPDATE_VERSION_REGEXP="0\.\K\d+(?=\.0)"
+TERMUX_PKG_UPDATE_VERSION_REGEXP="0\.\K\d+\.\d+"
 TERMUX_PKG_UPDATE_VERSION_SED_REGEXP="s/([0-9][0-9])([0-9][0-9])/\1.\2/"
 TERMUX_PKG_DEPENDS="libolm, resolv-conf"
 TERMUX_PKG_BUILD_IN_SRC=true

@@ -1,11 +1,10 @@
-TERMUX_PKG_HOMEPAGE=https://portal.hdfgroup.org/display/support
+TERMUX_PKG_HOMEPAGE="https://www.hdfgroup.org/solutions/hdf5/"
 TERMUX_PKG_DESCRIPTION="Hierarchical Data Format 5 (HDF5)"
 TERMUX_PKG_LICENSE="BSD 3-Clause"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION="1.14.4.3"
-TERMUX_PKG_REVISION=1
-TERMUX_PKG_SRCURL=https://github.com/HDFGroup/hdf5/archive/refs/tags/hdf5_${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=690c1db7ba0fed4ffac61709236675ffd99d95d191e8920ee79c58d7e7ea3361
+TERMUX_PKG_VERSION="2.3.0"
+TERMUX_PKG_SRCURL=https://github.com/HDFGroup/hdf5/releases/download/${TERMUX_PKG_VERSION}/hdf5-${TERMUX_PKG_VERSION}.tar.gz
+TERMUX_PKG_SHA256=cd462ef0578927ae75f9e010a806b0dd28f19152db2abf6919cb94f9d5b9b8b0
 TERMUX_PKG_DEPENDS="libc++, zlib"
 TERMUX_PKG_BREAKS="libhdf5-dev"
 TERMUX_PKG_REPLACES="libhdf5-dev"

@@ -2,9 +2,9 @@ TERMUX_PKG_HOMEPAGE=https://github.com/google/shaderc
 TERMUX_PKG_DESCRIPTION="Collection of tools, libraries, and tests for Vulkan shader compilation"
 TERMUX_PKG_LICENSE="Apache-2.0"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION="2026.3"
+TERMUX_PKG_VERSION="2026.5"
 TERMUX_PKG_SRCURL=https://github.com/google/shaderc/archive/refs/tags/v${TERMUX_PKG_VERSION}.tar.gz
-TERMUX_PKG_SHA256=ee493ccf1b3038b4ef2fe024664c5eb2dc4bcc1f6b05b33e3909de0e19c81024
+TERMUX_PKG_SHA256=3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b
 TERMUX_PKG_DEPENDS="glslang, spirv-tools, libc++"
 TERMUX_PKG_BUILD_DEPENDS="spirv-headers"
 TERMUX_PKG_NO_STATICSPLIT=true
@@ -33,4 +33,11 @@ termux_step_pre_configure() {
 		"${_SPIRV_TOOLS_VERSION}\\n"
 		"${_GLSLANG_VERSION}\\n"
 	EOF
+}
+
+termux_step_post_make_install() {
+	# Making a symlink for the shared library
+	# so some apps like PrismLauncher can use it.
+	ln -sfrT "$TERMUX__PREFIX__LIB_DIR/libshaderc_shared.so" \
+		"$TERMUX__PREFIX__LIB_DIR/libshaderc.so"
 }
